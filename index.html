@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>district1.vibes | Trái tim Thành phố</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfcf8; /* Màu giấy báo cũ nhẹ */
+            --text-color: #1a1a1a;
+            --accent-color: #8c7851; /* Màu vàng đồng trầm */
+            --secondary-text: #555;
+            --border-color: #e0ddd5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- MÀN HÌNH CHÀO (HERO) --- */
+        #hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(253, 252, 248, 0.8), rgba(253, 252, 248, 0.8)), 
+                        url('https://images.unsplash.com/photo-1555914309-397457497d51?q=80&w=2070') center/cover;
+            position: relative;
+            z-index: 10;
+            transition: transform 1s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        #hero h1 {
+            font-size: 5rem;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+        }
+
+        #hero p {
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+        }
+
+        .explore-btn {
+            padding: 15px 40px;
+            border: 1px solid var(--text-color);
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .explore-btn:hover {
+            background: var(--text-color);
+            color: white;
+        }
+
+        /* --- NỘI DUNG CHÍNH (MAIN CONTENT) --- */
+        #main-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s all ease;
+        }
+
+        .show-content #hero { transform: translateY(-100vh); height: 0; overflow: hidden; }
+        .show-content #main-content { opacity: 1; transform: translateY(0); }
+
+        /* Navigation Tab dạng báo */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            border-top: 2px solid var(--text-color);
+            border-bottom: 1px solid var(--text-color);
+            margin-bottom: 50px;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            background: var(--bg-color);
+            z-index: 100;
+        }
+
+        .nav-tabs button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: var(--secondary-text);
+        }
+
+        .nav-tabs button.active {
+            color: var(--text-color);
+            text-decoration: underline;
+        }
+
+        /* Layout chi tiết */
+        .article-section { display: none; animation: fadeIn 0.5s ease; }
+        .article-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .full-width { grid-column: 1 / -1; }
+
+        .info-box {
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            background: #fff;
+        }
+
+        .info-box h3 { margin-bottom: 15px; border-bottom: 1px solid var(--accent-color); display: inline-block; }
+
+        /* Địa danh mục */
+        .place-card {
+            margin-bottom: 80px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 40px;
+        }
+
+        .place-header {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 350px;
+            background: #eee;
+            object-fit: cover;
+            filter: sepia(0.2) contrast(0.9); /* Làm ảnh dịu lại kiểu báo chí */
+        }
+
+        .img-sub { height: 167px; }
+
+        .content-text {
+            column-count: 2;
+            column-gap: 40px;
+            text-align: justify;
+            color: var(--secondary-text);
+        }
+
+        @media (max-width: 768px) {
+            .editorial-grid, .image-gallery, .content-text { grid-template-columns: 1fr; column-count: 1; }
+            #hero h1 { font-size: 3rem; }
+            .nav-tabs { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MÀN HÌNH CHÀO -->
+    <section id="hero">
+        <p>Thành phố Hồ Chí Minh</p>
+        <h1>district1.vibes</h1>
+        <button class="explore-btn" onclick="enterSite()">Tìm hiểu về Quận 1</button>
+    </section>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main id="main-content">
+        <header style="text-align: center; margin-bottom: 30px;">
+            <h2 class="serif" style="font-size: 2.5rem;">Quận 1: Trái tim của TP.HCM</h2>
+            <p id="current-date" style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;"></p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button onclick="showTab('tongquan')" class="tab-link active">Tổng quan</button>
+            <button onclick="showTab('vitri')" class="tab-link">Vị trí & Địa hình</button>
+            <button onclick="showTab('kinhte')" class="tab-link">Kinh tế & Văn hóa</button>
+            <button onclick="showTab('diadanh')" class="tab-link">Địa danh</button>
+        </nav>
+
+        <!-- TAB 1: TỔNG QUAN -->
+        <div id="tongquan" class="article-section active">
+            <div class="editorial-grid">
+                <div class="info-box full-width">
+                    <h3>Giới thiệu chung</h3>
+                    <p>Nằm tại trung tâm thành phố, Quận 1 là đầu não kinh tế, văn hóa và hành chính. Với diện tích 7,72 km², đây là nơi đắc địa tập trung các cơ quan chính phủ và văn phòng lớn nhất cả nước. Qua hơn 300 năm hình thành, Quận 1 mang trong mình dòng máu lịch sử hào hùng và sự năng động của một đô thị toàn cầu.</p>
+                </div>
+                <div class="info-box">
+                    <h3>Dân cư</h3>
+                    <p>Quy mô hơn 200.000 người (2022). Mật độ dân cư đạt ngưỡng 29.246 người/km², là nơi quy tụ nguồn nhân lực trình độ cao và mức sống dẫn đầu thành phố.</p>
+                </div>
+                <div class="info-box">
+                    <h3>Văn hóa</h3>
+                    <p>Một sự giao thoa độc đáo giữa di sản Pháp cổ kính và nhịp sống hiện đại. Từ tiếng chuông nhà thờ đến ánh đèn từ các tòa nhà chọc trời.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: VỊ TRÍ & ĐỊA HÌNH -->
+        <div id="vitri" class="article-section">
+            <div class="editorial-grid">
+                <div class="info-box">
+                    <h3>Tiếp giáp</h3>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li>• <b>Đông:</b> Giáp TP. Thủ Đức (Sông Sài Gòn)</li>
+                        <li>• <b>Tây:</b> Quận 3 & Quận 5</li>
+                        <li>• <b>Nam:</b> Quận 4 (Kênh Bến Nghé)</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h3>Địa hình</h3>
+                    <p>Cao ráo, bằng phẳng, nền đất cứng lý tưởng cho cao ốc. Hệ thống kênh rạch (Sông Sài Gòn, Kênh Nhiêu Lộc) tạo điều kiện phát triển kinh tế cảng và du lịch đường thủy.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: KINH TẾ -->
+        <div id="kinhte" class="article-section">
+            <div class="editorial-grid">
+                <div class="info-box full-width">
+                    <h3>Vai trò chiến lược</h3>
+                    <p>Đóng góp GRDP khoảng 14,5 tỷ USD. Quận 1 là trung tâm điều phối dòng vốn toàn quốc với hệ thống ngân hàng và các trung tâm thương mại, khách sạn 5 sao dày đặc.</p>
+                </div>
+                <div class="info-box">
+                    <h3>Kinh tế đêm</h3>
+                    <p>Phát triển mạnh mẽ với các phố đi bộ, khu vui chơi xuyên đêm, thu hút du khách quốc tế và là bộ mặt đối ngoại của thành phố.</p>
+                </div>
+                <div class="info-box">
+                    <h3>Ẩm thực</h3>
+                    <p>Hòa quyện giữa truyền thống 3 miền và quốc tế. Đa dạng từ chợ Tân Định, Bến Thành đến các nhà hàng Fine Dining sang trọng.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: ĐỊA DANH -->
+        <div id="diadanh" class="article-section">
+            
+            <!-- 1. CÔNG VIÊN TAO ĐÀN -->
+            <div class="place-card">
+                <h2 class="place-header">1. Công Viên Tao Đàn</h2>
+                <div class="image-gallery">
+                    <img src="https://images.unsplash.com/photo-1598211624835-263a92548cc2?q=80&w=1000" class="img-placeholder" alt="Tao Đàn">
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?q=80&w=500" class="img-placeholder img-sub" alt="Tao Dan Detail">
+                        <img src="https://images.unsplash.com/photo-1623334233519-563e46c76949?q=80&w=500" class="img-placeholder img-sub" alt="Tao Dan Trees">
+                    </div>
+                </div>
+                <div class="content-text">
+                    <p><b>Vị trí & Sự hình thành:</b> Diện tích 10 hecta, nằm giữa các trục đường Nguyễn Thị Minh Khai, Trương Định, Nguyễn Du. Xưa kia là phần của Dinh Toàn quyền Pháp, sau 1955 mang tên Tao Đàn.</p>
+                    <p><b>Lý do thu hút:</b> Sở hữu hơn 1.000 cây cổ thụ, là "lá phổi xanh" của thành phố. Thu hút bởi nét văn hóa cà phê chim cảnh và các công trình như Đền Vua Hùng, tháp Chăm.</p>
+                    <p><b>Vai trò:</b> Điều hòa không khí, không gian sinh hoạt cộng đồng và là nơi tổ chức Hội Hoa Xuân thường niên lớn nhất Sài Gòn.</p>
+                </div>
+            </div>
+
+            <!-- 2. BẢO TÀNG THÀNH PHỐ -->
+            <div class="place-card">
+                <h2 class="place-header">2. Bảo tàng TP.HCM</h2>
+                <div class="image-gallery">
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1544033527-b192daee1f5b?q=80&w=500" class="img-placeholder img-sub" alt="Museum Detail">
+                        <img src="https://images.unsplash.com/photo-1559592490-683c0027324d?q=80&w=500" class="img-placeholder img-sub" alt="Museum Hall">
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1555914309-397457497d51?q=80&w=1000" class="img-placeholder" alt="Bảo tàng">
+                </div>
+                <div class="content-text">
+                    <p><b>Vị trí & Sự hình thành:</b> Số 65 Lý Tự Trọng. Khởi công năm 1885 bởi KTS Alfred Foulhoux. Từng mang tên Dinh Gia Long trước khi trở thành bảo tàng năm 1978.</p>
+                    <p><b>Lý do thu hút:</b> Kiến trúc Gothique châu Âu kết hợp mái Á Đông. Cầu thang gỗ cổ kính và hành lang ngập nắng là điểm "check-in" hoài cổ nổi tiếng.</p>
+                    <p><b>Vai trò:</b> "Cuốn từ điển sống" lưu giữ di sản quý giá, minh chứng dòng chảy lịch sử Sài Gòn từ thời khai hoang.</p>
+                </div>
+            </div>
+
+            <!-- 3. DINH ĐỘC LẬP -->
+            <div class="place-card">
+                <h2 class="place-header">3. Dinh Độc Lập</h2>
+                <div class="image-gallery">
+                    <img src="https://images.unsplash.com/photo-1623334233519-563e46c76949?q=80&w=1000" class="img-placeholder" alt="Independence Palace">
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1599427303058-f04cbcf4756f?q=80&w=500" class="img-placeholder img-sub" alt="Palace Detail">
+                        <img src="https://images.unsplash.com/photo-1599427303058-f04cbcf4756f?q=80&w=500" class="img-placeholder img-sub" alt="Palace Room">
+                    </div>
+                </div>
+                <div class="content-text">
+                    <p><b>Vị trí & Sự hình thành:</b> Số 135 Nam Kỳ Khởi Nghĩa. Do KTS Ngô Viết Thụ thiết kế, khánh thành năm 1966. Chứng nhân vĩ đại ngày thống nhất 30/4/1975.</p>
+                    <p><b>Lý do thu hút:</b> Kiến trúc hiện đại thập niên 60 lồng ghép triết lý phong thủy phương Đông (chữ Cát, Khẩu, Vương). Hệ thống hầm ngầm kỳ bí và phòng làm việc bảo tồn nguyên vẹn.</p>
+                    <p><b>Vai trò:</b> Di tích quốc gia đặc biệt, nơi giáo dục truyền thống và phục vụ các hoạt động đối ngoại quan trọng của Nhà nước.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 50px; border-top: 1px solid var(--border-color); font-size: 0.8rem; color: #999;">
+        DISTRICT1.VIBES &copy; 2024 | THE PULSE OF SAIGON
+    </footer>
+
+    <script>
+        // Hiển thị ngày hiện tại kiểu báo chí
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('vi-VN', options);
+
+        function enterSite() {
+            document.body.classList.add('show-content');
+            window.scrollTo(0, 0);
+        }
+
+        function showTab(tabId) {
+            // Ẩn tất cả section
+            document.querySelectorAll('.article-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Hiển thị section được chọn
+            document.getElementById(tabId).classList.add('active');
+
+            // Cập nhật trạng thái button
+            document.querySelectorAll('.tab-link').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Cuộn lên đầu nội dung
+            document.getElementById('main-content').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
